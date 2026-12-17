@@ -13,12 +13,6 @@ categories = [
 ]
 
 faq_data = [
-    # Library
-    {
-        "category": "Library",
-        "question": "What are the library working hours?",
-        "answer": "Students can check the library notice board for daily opening and closing timings."
-    },
     {
         "category": "Library",
         "question": "How can I borrow books from the library?",
@@ -26,123 +20,58 @@ faq_data = [
     },
     {
         "category": "Library",
-        "question": "How many books can I borrow?",
-        "answer": "The number of books allowed depends on the library rules. Contact the librarian for details."
-    },
-    {
-        "category": "Library",
         "question": "What happens if I return a book late?",
         "answer": "Late returns may result in a fine according to library rules."
     },
-
-    # Exams
     {
         "category": "Exams",
         "question": "How can I download my exam timetable?",
-        "answer": "Students can check the college website or examination department notice board for the timetable."
-    },
-    {
-        "category": "Exams",
-        "question": "Where can I get my hall ticket?",
-        "answer": "Students can collect or download their hall ticket through the college examination department."
-    },
-    {
-        "category": "Exams",
-        "question": "What should I do if I miss an exam?",
-        "answer": "Students should immediately contact the examination department and follow the college examination rules."
+        "answer": "Students can check the college website or examination department notice board."
     },
     {
         "category": "Exams",
         "question": "How can I apply for revaluation?",
-        "answer": "Students can apply for revaluation through the examination department within the announced deadline."
+        "answer": "Students can apply through the examination department within the announced deadline."
     },
-
-    # Attendance
     {
         "category": "Attendance",
         "question": "How can I check my attendance percentage?",
-        "answer": "Students can check their attendance details through their department or college student portal."
-    },
-    {
-        "category": "Attendance",
-        "question": "What is the minimum attendance required?",
-        "answer": "Students should follow the minimum attendance requirement prescribed by their college and university."
+        "answer": "Students can check their attendance through their department or college student portal."
     },
     {
         "category": "Attendance",
         "question": "What should I do if my attendance is incorrect?",
-        "answer": "Contact the concerned subject faculty or class advisor to report attendance errors."
+        "answer": "Contact the concerned subject faculty or class advisor."
     },
-    {
-        "category": "Attendance",
-        "question": "Can I get attendance for medical leave?",
-        "answer": "Students should submit valid medical documents and contact their class advisor for applicable attendance rules."
-    },
-
-    # Bus Pass
     {
         "category": "Bus Pass",
         "question": "How can I apply for a college bus pass?",
-        "answer": "Students can apply for a college bus pass through the college transport office."
-    },
-    {
-        "category": "Bus Pass",
-        "question": "What documents are required for a bus pass?",
-        "answer": "Students may need their college ID card, passport-size photograph and residential address details."
+        "answer": "Students can apply through the college transport office."
     },
     {
         "category": "Bus Pass",
         "question": "How can I renew my bus pass?",
-        "answer": "Students can contact the transport office and submit the required renewal details."
+        "answer": "Students can contact the transport office for renewal details."
     },
-    {
-        "category": "Bus Pass",
-        "question": "Can I change my bus route?",
-        "answer": "Students should request a route change through the transport office, subject to availability."
-    },
-
-    # Hostel
     {
         "category": "Hostel",
         "question": "How can I apply for hostel accommodation?",
-        "answer": "Students can contact the college hostel office and complete the hostel admission process."
+        "answer": "Students can contact the college hostel office."
     },
     {
         "category": "Hostel",
         "question": "What facilities are available in the hostel?",
-        "answer": "Hostel facilities may include accommodation, dining, drinking water and study areas. Contact the hostel office for details."
+        "answer": "Hostel facilities may include accommodation, dining and study areas."
     },
-    {
-        "category": "Hostel",
-        "question": "What are the hostel visiting hours?",
-        "answer": "Students should follow the visiting hours and rules announced by the hostel administration."
-    },
-    {
-        "category": "Hostel",
-        "question": "How can I pay hostel fees?",
-        "answer": "Students can get hostel fee payment details from the hostel office or accounts department."
-    },
-
-    # Certificates
     {
         "category": "Certificates",
         "question": "How can I apply for a bonafide certificate?",
-        "answer": "Students can request a bonafide certificate through the college office or student section."
+        "answer": "Students can request a bonafide certificate through the college office."
     },
     {
         "category": "Certificates",
         "question": "How can I get my transfer certificate?",
-        "answer": "Students should submit a transfer certificate request to the college administration and complete the required formalities."
-    },
-    {
-        "category": "Certificates",
-        "question": "How can I get my conduct certificate?",
-        "answer": "Students can apply for a conduct certificate through the college office."
-    },
-    {
-        "category": "Certificates",
-        "question": "How can I get my course completion certificate?",
-        "answer": "Students who complete their course can contact the college administration to request their certificate."
+        "answer": "Students should submit a certificate request to the college administration."
     }
 ]
 
@@ -192,6 +121,21 @@ def about():
     return render_template(
         'index.html',
         page='about',
+        categories=categories
+    )
+
+
+@app.route('/ask', methods=['POST'])
+def ask():
+    question = request.form.get('question', '').strip()
+
+    if not question:
+        question = "Please enter a question."
+
+    return render_template(
+        'index.html',
+        page='answer',
+        question=question,
         categories=categories
     )
 

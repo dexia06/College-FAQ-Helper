@@ -6,7 +6,8 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -24,7 +25,7 @@
     </nav>
 
 
-    <!-- Home Page -->
+    <!-- HOME PAGE -->
 
     {% if page == 'home' %}
 
@@ -33,16 +34,16 @@
         <div class="content">
 
             <h1>
-                Welcome to <span>College FAQ Helper!</span>
+                Welcome to
+                <span>College FAQ Helper!</span>
             </h1>
 
             <p>
                 Your one-stop solution for all college-related questions.
-                Find quick and simple answers to your doubts.
             </p>
 
             <p>
-                Get information about library, exams, attendance,
+                Find information about library, exams, attendance,
                 bus pass, hostel and certificates.
             </p>
 
@@ -50,12 +51,38 @@
                 Explore FAQs →
             </a>
 
+            <!-- Ask Question Form -->
+
+            <div class="question-box">
+
+                <h2>Ask Your Question</h2>
+
+                <p>
+                    Type any question related to your college.
+                </p>
+
+                <form action="/ask" method="POST">
+
+                    <textarea
+                        name="question"
+                        placeholder="Type your question here..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="btn">
+                        Submit Question →
+                    </button>
+
+                </form>
+
+            </div>
+
         </div>
 
     </section>
 
 
-    <!-- Category Section -->
+    <!-- CATEGORY SECTION -->
 
     <section class="category-section">
 
@@ -70,29 +97,22 @@
             <a href="/faqs?category={{ category }}" class="category-card">
 
                 {% if category == 'Library' %}
-
                     <span>📚</span>
 
                 {% elif category == 'Exams' %}
-
                     <span>📝</span>
 
                 {% elif category == 'Attendance' %}
-
                     <span>📊</span>
 
                 {% elif category == 'Bus Pass' %}
-
                     <span>🚌</span>
 
                 {% elif category == 'Hostel' %}
-
                     <span>🏠</span>
 
                 {% elif category == 'Certificates' %}
-
                     <span>📜</span>
-
                 {% endif %}
 
                 <h3>{{ category }}</h3>
@@ -108,7 +128,7 @@
     </section>
 
 
-    <!-- FAQ Page -->
+    <!-- FAQ PAGE -->
 
     {% elif page == 'faqs' %}
 
@@ -119,7 +139,6 @@
         <p class="subtitle">
             Find answers to your college-related questions.
         </p>
-
 
         <!-- Search Form -->
 
@@ -150,14 +169,12 @@
 
             </select>
 
-            <button type="submit">
-                Search
-            </button>
+            <button type="submit">Search</button>
 
         </form>
 
 
-        <!-- FAQ Questions and Answers -->
+        <!-- FAQ Questions -->
 
         <div class="faq-container">
 
@@ -200,7 +217,7 @@
     </section>
 
 
-    <!-- About Page -->
+    <!-- ABOUT PAGE -->
 
     {% elif page == 'about' %}
 
@@ -216,31 +233,57 @@
             college-related questions.
         </p>
 
-
         <h2>Our Purpose</h2>
 
         <p>
             Our aim is to make college information easily accessible
-            and save students' time by providing quick answers
-            to frequently asked questions.
+            and save students' time by providing quick information
+            about college activities and facilities.
         </p>
-
 
         <h2>What You Can Find</h2>
 
         <div class="about-list">
 
             <p>📚 Library Information</p>
-
             <p>📝 Examination Details</p>
-
             <p>📊 Attendance Information</p>
-
             <p>🚌 Bus Pass Details</p>
-
             <p>🏠 Hostel Facilities</p>
-
             <p>📜 Certificate Information</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ANSWER PAGE -->
+
+    {% elif page == 'answer' %}
+
+    <section class="answer-section">
+
+        <div class="answer-card">
+
+            <span class="answer-icon">💬</span>
+
+            <h1>Your Question</h1>
+
+            <p class="answer-subtitle">
+                Your question has been received successfully.
+            </p>
+
+            <div class="question-result">
+
+                <h3>You Asked:</h3>
+
+                <p>{{ question }}</p>
+
+            </div>
+
+            <a href="/" class="btn">
+                Ask Another Question →
+            </a>
 
         </div>
 
@@ -249,7 +292,7 @@
     {% endif %}
 
 
-    <!-- Footer -->
+    <!-- FOOTER -->
 
     <footer>
 

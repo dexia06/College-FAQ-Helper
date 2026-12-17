@@ -3,11 +3,15 @@
 <html>
 <head>
     <title>College FAQ Helper</title>
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
+
+    <!-- Navigation Bar -->
 
     <nav>
         <h2>🎓 College FAQ Helper</h2>
@@ -20,11 +24,14 @@
     </nav>
 
 
+    <!-- Home Page -->
+
     {% if page == 'home' %}
 
     <section class="hero">
 
         <div class="content">
+
             <h1>
                 Welcome to <span>College FAQ Helper!</span>
             </h1>
@@ -35,15 +42,20 @@
             </p>
 
             <p>
-                Get information about admissions, fees, courses,
-                hostel facilities and placements.
+                Get information about library, exams, attendance,
+                bus pass, hostel and certificates.
             </p>
 
-            <a href="/faqs" class="btn">Explore FAQs →</a>
+            <a href="/faqs" class="btn">
+                Explore FAQs →
+            </a>
+
         </div>
 
     </section>
 
+
+    <!-- Category Section -->
 
     <section class="category-section">
 
@@ -57,16 +69,30 @@
 
             <a href="/faqs?category={{ category }}" class="category-card">
 
-                {% if category == 'Admissions' %}
-                    <span>🎓</span>
-                {% elif category == 'Fees' %}
-                    <span>💳</span>
-                {% elif category == 'Courses' %}
+                {% if category == 'Library' %}
+
                     <span>📚</span>
+
+                {% elif category == 'Exams' %}
+
+                    <span>📝</span>
+
+                {% elif category == 'Attendance' %}
+
+                    <span>📊</span>
+
+                {% elif category == 'Bus Pass' %}
+
+                    <span>🚌</span>
+
                 {% elif category == 'Hostel' %}
-                    <span>🏫</span>
-                {% else %}
-                    <span>💼</span>
+
+                    <span>🏠</span>
+
+                {% elif category == 'Certificates' %}
+
+                    <span>📜</span>
+
                 {% endif %}
 
                 <h3>{{ category }}</h3>
@@ -82,6 +108,8 @@
     </section>
 
 
+    <!-- FAQ Page -->
+
     {% elif page == 'faqs' %}
 
     <section class="faq-section">
@@ -91,6 +119,9 @@
         <p class="subtitle">
             Find answers to your college-related questions.
         </p>
+
+
+        <!-- Search Form -->
 
         <form action="/faqs" method="GET" class="search-form">
 
@@ -119,10 +150,14 @@
 
             </select>
 
-            <button type="submit">Search</button>
+            <button type="submit">
+                Search
+            </button>
 
         </form>
 
+
+        <!-- FAQ Questions and Answers -->
 
         <div class="faq-container">
 
@@ -143,10 +178,19 @@
             {% else %}
 
             <div class="no-results">
+
                 <span>🔍</span>
+
                 <h3>No Questions Found!</h3>
-                <p>Try another keyword or select a different category.</p>
-                <a href="/faqs" class="btn">View All FAQs</a>
+
+                <p>
+                    Try another keyword or select a different category.
+                </p>
+
+                <a href="/faqs" class="btn">
+                    View All FAQs
+                </a>
+
             </div>
 
             {% endfor %}
@@ -156,17 +200,22 @@
     </section>
 
 
+    <!-- About Page -->
+
     {% elif page == 'about' %}
 
     <section class="about-section">
 
-        <h1>About <span>College FAQ Helper</span></h1>
+        <h1>
+            About <span>College FAQ Helper</span>
+        </h1>
 
         <p>
             College FAQ Helper is a simple web-based application
             designed to help students find answers to common
             college-related questions.
         </p>
+
 
         <h2>Our Purpose</h2>
 
@@ -176,14 +225,23 @@
             to frequently asked questions.
         </p>
 
+
         <h2>What You Can Find</h2>
 
         <div class="about-list">
-            <p>🎓 Admission Information</p>
-            <p>💳 Fee Details</p>
-            <p>📚 Course Information</p>
-            <p>🏫 Hostel Facilities</p>
-            <p>💼 Placement Information</p>
+
+            <p>📚 Library Information</p>
+
+            <p>📝 Examination Details</p>
+
+            <p>📊 Attendance Information</p>
+
+            <p>🚌 Bus Pass Details</p>
+
+            <p>🏠 Hostel Facilities</p>
+
+            <p>📜 Certificate Information</p>
+
         </div>
 
     </section>
@@ -191,10 +249,20 @@
     {% endif %}
 
 
+    <!-- Footer -->
+
     <footer>
+
         <h3>College FAQ Helper</h3>
-        <p>Making College Information Simple and Accessible.</p>
-        <p>Built with ❤️ by Dexijose</p>
+
+        <p>
+            Making College Information Simple and Accessible.
+        </p>
+
+        <p>
+            Built with ❤️ by Dexijose
+        </p>
+
     </footer>
 
 </body>

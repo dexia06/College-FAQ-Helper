@@ -3,7 +3,6 @@ college = "J. J. College of Engineering"
 year = 3
 print("College:", college)
 print("Year:", year)
-
 # 2. if chooses what to do
 attendance = 65
 if attendance >= 50:

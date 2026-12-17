@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College FAQ Helper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <h2>🎓 College FAQ Helper</h2>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/faqs">FAQs</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
+
+    {% if page == 'home' %}
+
+    <section class="hero">
+
+        <div class="content">
+            <h1>
+                Welcome to <span>College FAQ Helper!</span>
+            </h1>
+
+            <p>
+                Your one-stop solution for all college-related questions.
+                Find quick and simple answers to your doubts.
+            </p>
+
+            <p>
+                Get information about admissions, fees, courses,
+                hostel facilities and placements.
+            </p>
+
+            <a href="/faqs" class="btn">Explore FAQs →</a>
+        </div>
+
+    </section>
+
+
+    <section class="category-section">
+
+        <h2>Explore Categories</h2>
+
+        <p>Find answers based on your topic</p>
+
+        <div class="categories">
+
+            {% for category in categories %}
+
+            <a href="/faqs?category={{ category }}" class="category-card">
+
+                {% if category == 'Admissions' %}
+                    <span>🎓</span>
+                {% elif category == 'Fees' %}
+                    <span>💳</span>
+                {% elif category == 'Courses' %}
+                    <span>📚</span>
+                {% elif category == 'Hostel' %}
+                    <span>🏫</span>
+                {% else %}
+                    <span>💼</span>
+                {% endif %}
+
+                <h3>{{ category }}</h3>
+
+                <p>Explore questions</p>
+
+            </a>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    {% elif page == 'faqs' %}
+
+    <section class="faq-section">
+
+        <h1>Frequently Asked Questions</h1>
+
+        <p class="subtitle">
+            Find answers to your college-related questions.
+        </p>
+
+        <form action="/faqs" method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search your question..."
+                value="{{ search }}"
+            >
+
+            <select name="category">
+
+                <option value="All"
+                    {% if selected_category == 'All' %}selected{% endif %}>
+                    All Categories
+                </option>
+
+                {% for category in categories %}
+
+                <option value="{{ category }}"
+                    {% if selected_category == category %}selected{% endif %}>
+                    {{ category }}
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">Search</button>
+
+        </form>
+
+
+        <div class="faq-container">
+
+            {% for faq in faqs %}
+
+            <div class="faq-card">
+
+                <span class="faq-category">
+                    {{ faq.category }}
+                </span>
+
+                <h3>{{ faq.question }}</h3>
+
+                <p>{{ faq.answer }}</p>
+
+            </div>
+
+            {% else %}
+
+            <div class="no-results">
+                <span>🔍</span>
+                <h3>No Questions Found!</h3>
+                <p>Try another keyword or select a different category.</p>
+                <a href="/faqs" class="btn">View All FAQs</a>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    {% elif page == 'about' %}
+
+    <section class="about-section">
+
+        <h1>About <span>College FAQ Helper</span></h1>
+
+        <p>
+            College FAQ Helper is a simple web-based application
+            designed to help students find answers to common
+            college-related questions.
+        </p>
+
+        <h2>Our Purpose</h2>
+
+        <p>
+            Our aim is to make college information easily accessible
+            and save students' time by providing quick answers
+            to frequently asked questions.
+        </p>
+
+        <h2>What You Can Find</h2>
+
+        <div class="about-list">
+            <p>🎓 Admission Information</p>
+            <p>💳 Fee Details</p>
+            <p>📚 Course Information</p>
+            <p>🏫 Hostel Facilities</p>
+            <p>💼 Placement Information</p>
+        </div>
+
+    </section>
+
+    {% endif %}
+
+
+    <footer>
+        <h3>College FAQ Helper</h3>
+        <p>Making College Information Simple and Accessible.</p>
+        <p>Built with ❤️ by Dexijose</p>
+    </footer>
+
+</body>
+</html>
